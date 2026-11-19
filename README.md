@@ -1,6 +1,7 @@
 # Chubb APAC Claims Management MVP
 
-A take-home assessment starter implementation for the Young Graduate Program (Full-stack Developer).\n
+A take-home assessment starter implementation for the Young Graduate Program (Full-stack Developer).
+
 
 ## Scope
 This first iteration focuses on backend workflow and business rules, in line with the brief's instruction to prioritize a well-built backend over a rushed full-stack application.
