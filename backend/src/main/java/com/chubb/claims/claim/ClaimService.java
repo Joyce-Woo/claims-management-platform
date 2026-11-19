@@ -17,9 +17,9 @@ public class ClaimService {
         return repository.save(new Claim(req.claimantName(), req.claimantEmail(), req.market(), req.type(),
                 req.incidentDescription(), req.incidentDate(), req.estimatedLiability()));
     }
-    @Transactional public Claim assign(long id, String officer) { Claim c = get(id); requireOpen(c); c.assign(officer.trim()); return c; }
-    @Transactional public Claim startReview(long id) { Claim c = get(id); requireOpen(c); c.startReview(); return c; }
-    @Transactional public Claim requestInformation(long id, String message) { Claim c = get(id); requireOpen(c); c.requestInformation(message.trim()); return c; }
+    @Transactional public Claim assign(long id, String officer) { Claim c = get(id); if (c.getStatus() != ClaimStatus.SUBMITTED && c.getStatus() != ClaimStatus.ASSIGNED) throw new IllegalStateException("Only submitted or assigned claims can be assigned."); c.assign(officer.trim()); return c; }
+    @Transactional public Claim startReview(long id) { Claim c = get(id); if (c.getStatus() != ClaimStatus.ASSIGNED) throw new IllegalStateException("Claim must be assigned before review."); c.startReview(); return c; }
+    @Transactional public Claim requestInformation(long id, String message) { Claim c = get(id); requireReview(c); c.requestInformation(message.trim()); return c; }
     @Transactional public Claim addInformation(long id, String information) {
         Claim c = get(id);
         if (c.getStatus() != ClaimStatus.INFORMATION_REQUESTED) throw new IllegalStateException("Additional information can only be submitted when requested.");
