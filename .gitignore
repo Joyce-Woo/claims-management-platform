@@ -1,0 +1,26 @@
+# Java / Gradle
+.gradle/
+**/.gradle/
+**/build/
+**/bin/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Local database and backups
+backend/data/
+backend/backup/
+*.mv.db
+*.trace.db
+
+# Angular / Node
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local database notes
+H2 Console SQL_Query.txt

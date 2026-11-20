@@ -1,67 +1,147 @@
-# Chubb APAC Claims Management MVP
 
-A take-home assessment starter implementation for the Young Graduate Program (Full-stack Developer).
+# Claims Management Platform
 
+A full-stack claims management application developed for the Chubb APAC Young Graduate Program take-home assessment.
 
-## Scope
-This first iteration focuses on backend workflow and business rules, in line with the brief's instruction to prioritize a well-built backend over a rushed full-stack application.
+The platform supports two types of users:
 
-Implemented: create/list/get claims, assign an officer, begin review, request additional information, submit additional information, approve/reject, settle approved claims, and dashboard summary counts/liability.
+- **Claimants** – Submit insurance claims, track claim progress, and provide additional information when requested.
+- **Claims Staff** – Review submitted claims, assign claims to officers, request additional information, approve or reject claims, and manage settlements.
 
-## Architecture decision
-A modular monolith using Spring Boot REST API and H2 persistence. HTTP is used for operations that need an immediate result (claim creation, assignment, review actions, decisions, and status retrieval). Kafka is intentionally deferred in this MVP; event-driven notifications and analytics are a future extension. This avoids introducing infrastructure that would make the local demo harder to run before the core workflow is complete.
+## Technology Stack
 
-## Requirements
-- Java 21+
-- Gradle 8+ (or compatible Gradle installation)
+### Frontend
+- Angular
+- TypeScript
+- HTML and CSS
 
-## Run locally
-From `backend/`:
+### Backend
+- Java 21
+- Spring Boot 3.4.4
+- Gradle 8.14.3
+- Spring Data JPA
+- REST API
+
+### Database
+- H2 Database
+- File-based database for local development
+- Separate in-memory database for automated tests
+
+## Main Features
+
+### Claimant
+- Submit a new claim.
+- Track claims using claimant email.
+- View claim details and current status.
+- Provide additional information when requested.
+
+### Claims Staff
+- View claims dashboard and workload statistics.
+- Assign claims to officers.
+- Start reviewing claims.
+- Request additional information from claimants.
+- Approve or reject claims.
+- Settle approved claims.
+- View claim details.
+
+### Dashboard
+- Total claims and open claims.
+- Claims by workflow status.
+- Outstanding estimated liability grouped by currency.
+- Approved liability grouped by currency.
+- Officer workload statistics.
+
+## Claim Workflow
+
+```text
+SUBMITTED
+    |
+    v
+ASSIGNED
+    |
+    v
+UNDER_REVIEW
+    |
+    +------> INFORMATION_REQUESTED
+    |                  |
+    |                  v
+    |             UNDER_REVIEW
+    |
+    +------> APPROVED
+    |            |
+    |            v
+    |         SETTLED
+    |
+    +------> REJECTED
+```
+
+## Prerequisites
+
+Install the following before running the application:
+
+- Java 21
+- Node.js and npm
+- Git
+
+## Run the Backend
+
+Open a terminal:
 
 ```bash
-gradle bootRun
+cd backend
+./gradlew bootRun
 ```
 
-The API runs at `http://localhost:8080`. H2 console is at `http://localhost:8080/h2-console` (JDBC URL: `jdbc:h2:file:./data/claimsdb`, username `sa`, blank password).
+The backend API will run at:
 
-## API overview
+http://localhost:8080
+
+H2 database console:
+
+http://localhost:8080/h2-console
+
+## Run the Frontend
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+npm start
+```
+
+The Angular application will run at:
+
+http://localhost:4200
+
+## Run Backend Tests
+
+From the project root:
+
+```bash
+cd backend
+./gradlew clean test
+```
+
+## API Endpoints
+
 | Method | Endpoint | Purpose |
 |---|---|---|
+| GET | `/api/claims` | Retrieve claims |
 | POST | `/api/claims` | Submit a claim |
-| GET | `/api/claims` | List all claims |
-| GET | `/api/claims/{id}` | Get claim details |
-| PATCH | `/api/claims/{id}/assign` | Assign officer |
-| PATCH | `/api/claims/{id}/review` | Begin assessment |
-| PATCH | `/api/claims/{id}/request-information` | Ask claimant for more information |
-| PATCH | `/api/claims/{id}/additional-information` | Claimant responds with more information |
-| PATCH | `/api/claims/{id}/approve` | Approve and set approved amount |
-| PATCH | `/api/claims/{id}/reject` | Reject claim |
-| PATCH | `/api/claims/{id}/settle` | Mark approved claim settled |
-| GET | `/api/dashboard/summary` | Staff metrics and liability summary |
+| GET | `/api/claims/{id}` | Retrieve claim details |
+| PATCH | `/api/claims/{id}/assign` | Assign a claim |
+| PATCH | `/api/claims/{id}/review` | Start claim review |
+| PATCH | `/api/claims/{id}/request-information` | Request additional information |
+| PATCH | `/api/claims/{id}/additional-information` | Submit additional information |
+| PATCH | `/api/claims/{id}/approve` | Approve a claim |
+| PATCH | `/api/claims/{id}/reject` | Reject a claim |
+| PATCH | `/api/claims/{id}/settle` | Settle an approved claim |
+| GET | `/api/dashboard/summary` | Retrieve dashboard summary |
+| GET | `/api/dashboard/officers` | Retrieve officer workload |
 
-### Example claim submission
-```json
-{
-  "claimantName": "Alicia Tan",
-  "claimantEmail": "alicia@example.com",
-  "market": "Malaysia",
-  "type": "MOTOR",
-  "incidentDescription": "Collision at a traffic junction. No injuries reported.",
-  "incidentDate": "2026-11-18T09:30:00Z",
-  "estimatedLiability": 12000
-}
-```
+## Project Status
 
-### Example approve request
-```json
-{ "approvedAmount": 9500 }
-```
-Approval requires the claim to be UNDER_REVIEW and the approved amount must not exceed the estimate. Settlement requires APPROVED status. Rejected and settled claims are treated as closed.
+The application currently uses synchronous REST API calls with Spring Boot and a relational H2 database.
 
-## Known limitations / next steps
-- No authentication or role-based authorization yet. Do not expose publicly as-is.
-- No attachments, policy validation, fraud review, currency handling, or market-specific rules.
-- Additional information is stored as one text field; a history table would be better for multiple requests/responses.
-- Dashboard metrics are calculated from current records; more precise exposure accounting and filtering by market/officer can be added.
-- Kafka and Angular UI are not included in this backend-first milestone.
-- Add pagination, sorting, audit history, and API integration tests before production use.
+Kafka-based asynchronous messaging has not been implemented in this version.
