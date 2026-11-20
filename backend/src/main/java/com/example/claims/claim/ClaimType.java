@@ -1,4 +1,4 @@
-package com.chubb.claims.claim;
+package com.example.claims.claim;
 
 public enum ClaimType {
     MOTOR,

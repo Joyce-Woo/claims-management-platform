@@ -1,5 +1,5 @@
 
-package com.chubb.claims.claim;
+package com.example.claims.claim;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

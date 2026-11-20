@@ -1,4 +1,4 @@
-package com.chubb.claims.claim;
+package com.example.claims.claim;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

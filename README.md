@@ -1,7 +1,7 @@
 
 # Claims Management Platform
 
-A full-stack claims management application developed for the Chubb APAC Young Graduate Program take-home assessment.
+A full-stack claims management application built to demonstrate a digital claims workflow, including claim submission, assessment, approval, rejection and settlement.
 
 The platform supports two types of users:
 

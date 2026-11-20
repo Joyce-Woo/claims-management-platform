@@ -1,4 +1,4 @@
-package com.chubb.claims.claim;
+package com.example.claims.claim;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

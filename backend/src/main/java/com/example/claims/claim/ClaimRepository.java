@@ -1,4 +1,4 @@
-package com.chubb.claims.claim;
+package com.example.claims.claim;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
