@@ -25,5 +25,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "0d630c2f-517a-4b39-96cd-5a7ebeb4767c"
   }
 }
