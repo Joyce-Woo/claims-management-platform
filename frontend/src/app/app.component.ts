@@ -35,7 +35,7 @@ interface Summary {
 @Component({
   selector: 'app-root', standalone: true, imports: [CommonModule, FormsModule], template: `
 <div class="shell">
-  <header class="topbar"><div class="brand"><div class="mark">C</div><div><b>Claims Portal</b><small>APAC Claims Management</small></div></div>
+  <header class="topbar"><div class="brand"><div class="mark">C</div><div><b>Claims Portal</b><small>Claims Management Workspace</small></div></div>
     <div class="role-switch"><button [class.active]="role==='claimant'" (click)="role='claimant'">Claimant</button><button [class.active]="role==='staff'" (click)="role='staff'">Claims Staff</button></div>
   </header>
   <main>
